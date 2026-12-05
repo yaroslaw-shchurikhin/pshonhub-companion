@@ -1,0 +1,30 @@
+{
+  "name": "pshonhub-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PshonHub Companion: add media to a PshonHub room from the browser",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/build.mjs --mode development --watch",
+    "build": "node scripts/build.mjs --mode production",
+    "build:dev": "node scripts/build.mjs --mode development",
+    "package": "node scripts/build.mjs --mode production --package",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "node scripts/build.mjs --mode development --out .e2e/build && node scripts/build.mjs --mode production --out .e2e/prod && vitest run --config vitest.e2e.config.ts",
+    "check:compat": "node scripts/check-compat.mjs",
+    "test:live": "node scripts/build.mjs --mode development --out .e2e/build && E2E_LIVE=1 vitest run --config vitest.e2e.config.ts e2e/live.e2e.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.11",
+    "playwright-core": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

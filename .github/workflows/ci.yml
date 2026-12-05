@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, unit tests, packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build packages
+        run: npm run package
+      - run: npm run check:compat
+      - name: Check that packages are reproducible
+        run: |
+          cp artifacts/SHA256SUMS /tmp/first
+          npm run package
+          diff /tmp/first artifacts/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/
+          if-no-files-found: error
+
+  e2e:
+    name: Integration and E2E (Chromium, Firefox)
+    runs-on: ubuntu-latest
+    needs: check
+    env:
+      HAS_SERVER_ACCESS: ${{ secrets.PSHONHUB_REPO_TOKEN != '' }}
+    steps:
+      - name: Report a skipped job
+        if: env.HAS_SERVER_ACCESS != 'true'
+        run: echo "::notice::PSHONHUB_REPO_TOKEN is not set. Integration and E2E tests need the PshonHub server and are skipped."
+      - uses: actions/checkout@v4
+        if: env.HAS_SERVER_ACCESS == 'true'
+      - name: Check out the PshonHub server
+        if: env.HAS_SERVER_ACCESS == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PSHONHUB_REPOSITORY || 'yaroslaw-shchurikhin/PshonHub' }}
+          ref: ${{ vars.PSHONHUB_REF || 'main' }}
+          token: ${{ secrets.PSHONHUB_REPO_TOKEN }}
+          path: pshonhub
+          persist-credentials: false
+      - name: Server dependencies
+        if: env.HAS_SERVER_ACCESS == 'true'
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            g++ meson ninja-build pkg-config libboost-dev libssl-dev nlohmann-json3-dev
+      - name: Build the server
+        if: env.HAS_SERVER_ACCESS == 'true'
+        run: |
+          meson setup pshonhub/build pshonhub -Dbuildtype=release -Dclient=false -Dtests=false
+          ninja -C pshonhub/build src/pshonhub-server
+      - uses: actions/setup-node@v4
+        if: env.HAS_SERVER_ACCESS == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: env.HAS_SERVER_ACCESS == 'true'
+      - name: Integration tests
+        if: env.HAS_SERVER_ACCESS == 'true'
+        env:
+          PSHONHUB_SERVER: ${{ github.workspace }}/pshonhub/build/src/pshonhub-server
+        run: npm run test:integration
+      - name: E2E tests
+        if: env.HAS_SERVER_ACCESS == 'true'
+        env:
+          PSHONHUB_SERVER: ${{ github.workspace }}/pshonhub/build/src/pshonhub-server
+          E2E_BROWSERS: chromium,firefox
+        run: npm run test:e2e

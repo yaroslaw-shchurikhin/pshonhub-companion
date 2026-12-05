@@ -1,0 +1,227 @@
+:root,
+:root[data-theme='dark'] {
+  --ph-bg: #000000;
+  --ph-panel: #151515;
+  --ph-elevated: #222222;
+  --ph-border: #333333;
+  --ph-text: #ffffff;
+  --ph-text-dim: #aaaaaa;
+  --ph-accent: #ff9900;
+  --ph-accent-hover: #ffad33;
+  --ph-accent-text: #000000;
+  --ph-success: #3fb950;
+  --ph-warning: #ffc107;
+  --ph-danger: #f04747;
+  --ph-logo-text: #ffffff;
+  --ph-overlay: rgba(0, 0, 0, 0.72);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ph-bg: #f2f2f2;
+  --ph-panel: #ffffff;
+  --ph-elevated: #e8e8e8;
+  --ph-border: #d6d6d6;
+  --ph-text: #111111;
+  --ph-text-dim: #666666;
+  --ph-accent: #f28c00;
+  --ph-accent-hover: #ff9900;
+  --ph-accent-text: #000000;
+  --ph-success: #1a7f37;
+  --ph-warning: #9a6700;
+  --ph-danger: #cf222e;
+  --ph-logo-text: #111111;
+  --ph-overlay: rgba(0, 0, 0, 0.66);
+  color-scheme: light;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+
+:root {
+  --ph-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ph-font-body: 13px;
+  --ph-font-small: 11.5px;
+  --ph-font-title: 15px;
+  --ph-space-xs: 4px;
+  --ph-space-sm: 6px;
+  --ph-space-md: 8px;
+  --ph-space-lg: 10px;
+  --ph-space-xl: 12px;
+  --ph-space-3xl: 16px;
+  --ph-radius-sm: 3px;
+  --ph-radius-md: 4px;
+  --ph-radius-lg: 6px;
+  --ph-radius-logo: 4px;
+  --ph-control-h: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ph-bg);
+  color: var(--ph-text);
+  font: var(--ph-font-body) / 1.4 var(--ph-font);
+}
+
+.ph-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ph-logo-text);
+  user-select: none;
+}
+
+.ph-logo b {
+  background: var(--ph-accent);
+  color: var(--ph-accent-text);
+  border-radius: var(--ph-radius-logo);
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.ph-button {
+  height: var(--ph-control-h);
+  padding: 0 var(--ph-space-lg);
+  border: 0;
+  border-radius: var(--ph-radius-md);
+  background: var(--ph-elevated);
+  color: var(--ph-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ph-button:hover:not(:disabled) {
+  background: var(--ph-border);
+}
+
+.ph-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ph-button.primary {
+  background: var(--ph-accent);
+  color: var(--ph-accent-text);
+  font-weight: 600;
+}
+
+.ph-button.primary:hover:not(:disabled) {
+  background: var(--ph-accent-hover);
+}
+
+.ph-button.danger {
+  color: var(--ph-danger);
+}
+
+.ph-icon-button {
+  width: var(--ph-control-h);
+  height: var(--ph-control-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--ph-radius-md);
+  background: transparent;
+  color: var(--ph-text-dim);
+  cursor: pointer;
+  padding: 0;
+}
+
+.ph-icon-button:hover:not(:disabled) {
+  background: var(--ph-elevated);
+  color: var(--ph-text);
+}
+
+.ph-icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ph-icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ph-input,
+.ph-select {
+  height: var(--ph-control-h);
+  padding: 0 var(--ph-space-md);
+  border: 1px solid var(--ph-border);
+  border-radius: var(--ph-radius-md);
+  background: var(--ph-elevated);
+  color: var(--ph-text);
+  min-width: 0;
+}
+
+.ph-input:focus,
+.ph-select:focus,
+.ph-button:focus-visible,
+.ph-icon-button:focus-visible {
+  outline: 2px solid var(--ph-accent);
+  outline-offset: -1px;
+}
+
+.ph-dim {
+  color: var(--ph-text-dim);
+}
+
+.ph-small {
+  font-size: var(--ph-font-small);
+}
+
+.ph-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ph-text-dim);
+  flex: none;
+}
+
+.ph-dot.online {
+  background: var(--ph-success);
+}
+
+.ph-dot.connecting {
+  background: var(--ph-warning);
+}
+
+.ph-dot.offline {
+  background: var(--ph-danger);
+}
+
+.ph-status {
+  min-height: 18px;
+  font-size: var(--ph-font-small);
+  color: var(--ph-text-dim);
+}
+
+.ph-status.ok {
+  color: var(--ph-success);
+}
+
+.ph-status.error {
+  color: var(--ph-danger);
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>PshonHub Companion</title>
+    <link rel="stylesheet" href="ui/theme.css" />
+    <link rel="stylesheet" href="ui/options.css" />
+  </head>
+  <body>
+    <header class="top">
+      <span class="ph-logo">Pshon<b>Hub</b></span>
+      <span class="ph-dim">Companion</span>
+      <span class="ph-dim ph-small version" id="version"></span>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2 data-i18n="pairTitle"></h2>
+        <p class="ph-dim" data-i18n="pairHelp"></p>
+        <label class="field">
+          <span data-i18n="serverAddress"></span>
+          <span class="row">
+            <input class="ph-input grow" id="server" type="text" spellcheck="false" autocomplete="off" placeholder="ws://host:8787/ws" />
+            <button class="ph-button" id="check-server" data-i18n="checkServer"></button>
+          </span>
+        </label>
+        <label class="field">
+          <span data-i18n="pairingCode"></span>
+          <span class="row">
+            <input class="ph-input grow" id="code" type="text" spellcheck="false" autocomplete="off" data-i18n-placeholder="pairingCodePlaceholder" />
+            <button class="ph-button primary" id="pair" data-i18n="pairButton"></button>
+          </span>
+        </label>
+        <div class="ph-status" id="pair-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="roomsTitle"></h2>
+        <ul class="rooms" id="rooms"></ul>
+        <p class="ph-dim" id="no-rooms" data-i18n="noRooms" hidden></p>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="behaviorTitle"></h2>
+        <label class="field inline">
+          <span data-i18n="defaultMode"></span>
+          <select class="ph-select" id="default-mode">
+            <option value="end" data-i18n="actionEnd"></option>
+            <option value="next" data-i18n="actionNext"></option>
+            <option value="play" data-i18n="actionPlay"></option>
+          </select>
+        </label>
+        <label class="field inline">
+          <span data-i18n="notifications"></span>
+          <select class="ph-select" id="notifications">
+            <option value="all" data-i18n="notificationsAll"></option>
+            <option value="errors" data-i18n="notificationsErrors"></option>
+            <option value="off" data-i18n="notificationsOff"></option>
+          </select>
+        </label>
+        <label class="field inline">
+          <span data-i18n="theme"></span>
+          <select class="ph-select" id="theme">
+            <option value="system" data-i18n="themeSystem"></option>
+            <option value="dark" data-i18n="themeDark"></option>
+            <option value="light" data-i18n="themeLight"></option>
+          </select>
+        </label>
+        <fieldset class="field">
+          <legend data-i18n="providers"></legend>
+          <div id="providers" class="providers"></div>
+        </fieldset>
+        <div class="ph-status" id="settings-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="privacyTitle"></h2>
+        <p class="ph-dim" data-i18n="privacyText"></p>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>PshonHub Companion</title>
+    <link rel="stylesheet" href="ui/theme.css" />
+    <link rel="stylesheet" href="ui/popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <span class="ph-logo">Pshon<b>Hub</b></span>
+      <span class="conn"><span class="ph-dot" id="conn-dot"></span><span id="conn-text" class="ph-dim ph-small"></span></span>
+      <button class="ph-icon-button" id="open-settings" data-i18n-title="openSettings"></button>
+    </header>
+
+    <section id="unpaired" class="panel empty" hidden>
+      <p data-i18n="notPairedText"></p>
+      <button class="ph-button primary" id="pair-button" data-i18n="pairButton"></button>
+    </section>
+
+    <main id="main" hidden>
+      <section class="panel room-row">
+        <select class="ph-select" id="room-select" data-i18n-title="destinationRoom"></select>
+        <span class="ph-dim ph-small viewers" id="viewers"></span>
+      </section>
+
+      <section class="panel now" id="now">
+        <div class="now-row">
+          <img class="thumb" id="now-thumb" alt="" hidden />
+          <div class="now-text">
+            <div class="title" id="now-title"></div>
+            <div class="ph-dim ph-small" id="now-meta"></div>
+          </div>
+        </div>
+        <div class="progress" id="progress"><div class="bar" id="progress-bar"></div></div>
+        <div class="controls">
+          <span class="ph-dim ph-small time" id="time-pos">0:00</span>
+          <button class="ph-icon-button" id="ctl-back" data-i18n-title="seekBack"></button>
+          <button class="ph-icon-button big" id="ctl-toggle" data-i18n-title="playPause"></button>
+          <button class="ph-icon-button" id="ctl-fwd" data-i18n-title="seekForward"></button>
+          <button class="ph-icon-button" id="ctl-next" data-i18n-title="nextItem"></button>
+          <span class="ph-dim ph-small time end" id="time-dur">0:00</span>
+        </div>
+      </section>
+
+      <section class="panel tab" id="tab">
+        <div class="ph-dim ph-small label" data-i18n="activeTab"></div>
+        <div class="tab-title" id="tab-title"></div>
+        <div class="tab-actions" id="tab-actions">
+          <button class="ph-button primary" id="add-default"></button>
+          <select class="ph-select" id="add-mode" data-i18n-title="moreActions"></select>
+        </div>
+        <div class="ph-status" id="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel queue-panel">
+        <div class="queue-head">
+          <span data-i18n="queueTitle"></span>
+          <span class="ph-dim ph-small" id="queue-count"></span>
+        </div>
+        <ol class="queue" id="queue"></ol>
+        <div class="ph-dim ph-small empty-queue" id="queue-empty" data-i18n="queueEmpty" hidden></div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

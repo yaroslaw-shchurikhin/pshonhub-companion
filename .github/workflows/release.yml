@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the tag against package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run package
+      - run: npm run check:compat
+      - name: Source archive
+        run: |
+          version=$(node -p "require('./package.json').version")
+          git archive --format=zip --prefix="pshonhub-companion-$version/" -o "artifacts/pshonhub-companion-$version-source.zip" HEAD
+          (cd artifacts && sha256sum "pshonhub-companion-$version-source.zip" >> SHA256SUMS)
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/* \
+            --title "PshonHub Companion $GITHUB_REF_NAME" \
+            --notes-file <(node scripts/release-notes.mjs "$GITHUB_REF_NAME")
